@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0c3327">
+<title>בוחרים 8 לוועד המנהל</title><meta property="og:title" content="בוחרים 8 לוועד המנהל"><meta property="og:description" content="הצבעה אנונימית, שתי דקות. פתוח עד 11:30."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c3327'/%3E%3Ctext x='16' y='24' font-size='22' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23c3cf6d'%3E8%3C/text%3E%3C/svg%3E">
+<style>
+:root{--g:#0c3327;--l:#c3cf6d;--bg:#f4f5ec;--ink:#14221c;--mut:#5b6b62;--line:#dcdfcf;--red:#a8391f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",Arial,"Noto Sans Hebrew",sans-serif}
+button,input{font:inherit;color:inherit}
+.w{max-width:640px;margin:0 auto;padding:20px 16px 130px}
+h1{font-size:27px;line-height:1.2;margin:8px 0 8px;color:var(--g)}
+p{margin:0 0 12px}.mut{color:var(--mut);font-size:15px}
+.test{background:var(--l);text-align:center;font-weight:700;padding:6px;font-size:15px}
+.in{width:100%;padding:14px;border:2px solid var(--g);border-radius:10px;font-size:22px;direction:ltr;text-align:center;background:#fff}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:10px;background:var(--g);color:#fff;font-weight:700;font-size:19px;cursor:pointer;margin-top:12px}
+.btn.alt{background:none;color:var(--g);border:2px solid var(--g)}
+.btn:disabled{background:#c5cbc0;color:#5b6b62;cursor:default}
+:focus-visible{outline:3px solid #d08a00;outline-offset:2px}
+.err{color:var(--red);font-weight:600;min-height:26px;margin-top:10px}
+.c{background:#fff;border:2px solid var(--line);border-radius:12px;margin:0 0 10px;overflow:hidden}
+.c.on{border-color:var(--g);background:#eef2d3}
+.pick{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:none;border:0;padding:13px 14px 8px;cursor:pointer}
+.box{flex:none;width:32px;height:32px;border:2px solid var(--g);border-radius:8px;display:grid;place-items:center;font-size:21px;line-height:1;color:transparent;background:#fff}
+.on .box{background:var(--g);color:#fff}
+.nm{font-weight:700;font-size:19px;line-height:1.25}.rk{color:var(--mut);font-size:15px}
+.cv{padding:0 58px 0 14px;font-size:15.5px;line-height:1.45}
+.cv div{margin-bottom:5px}.cv b{color:var(--g)}
+.cv.clip{max-height:4.4em;overflow:hidden}
+.more{background:none;border:0;color:var(--g);text-decoration:underline;padding:7px 58px 12px 14px;cursor:pointer;font-size:15px;min-height:40px}
+.bar{position:fixed;right:0;bottom:0;left:0;background:#fff;border-top:2px solid var(--g);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar>div{max-width:608px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.cnt{font-weight:700;font-size:18px;flex:1}.bar .btn{width:auto;margin:0;padding:0 24px;min-height:50px}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(8,24,18,.6);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sh{background:#fff;width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto}
+.sh h2{margin:0 0 8px;font-size:23px;color:var(--g)}
+.sh ol{margin:0 0 6px;padding-right:26px;font-size:18px;line-height:1.55}
+.toast{position:fixed;right:16px;left:16px;bottom:96px;margin:auto;max-width:420px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;text-align:center;z-index:4}
+li{margin:2px 0}[hidden]{display:none!important}
+</style></head><body><div id="t" class="test" hidden>מצב ניסיון. ההצבעה לא נספרת.</div><main class="w" id="m"></main><div id="x"></div>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbzEf0cEoNcoZl3KpUKG7PjlT2VMc82Riyl9vEFlT22044TqkTAlElP8kgGEwSehNtx5/exec', H = new URLSearchParams(location.hash.slice(1)), B = { test: H.has('t'), admin: H.get('r') || '' }, M = document.getElementById('m'), X = document.getElementById('x');
+let phone = '', C = [], need = 8, sel = [], busy = false;
+if (B.test) document.getElementById('t').hidden = false;
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+const fill = (p, ...a) => { while (p.firstChild) p.removeChild(p.firstChild); a.forEach(x => p.appendChild(x)); };
+const post = async (o, tries) => {
+  for (let k = 0; ; k++) {
+    try { const r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ test: B.test }, o)) }); return await r.json(); }
+    catch (x) { if (k >= tries) throw x; await new Promise(z => setTimeout(z, 1200)); }
+  }
+};
+const keep = v => { try { v ? sessionStorage.setItem('sel', JSON.stringify(v)) : sessionStorage.removeItem('sel'); } catch (_) {} };
+const kept = () => { try { return JSON.parse(sessionStorage.getItem('sel')) || []; } catch (_) { return []; } };
+const NET = 'אין חיבור כרגע. נסו שוב.';
+function login() {
+  fill(M); fill(X);
+  M.append(el('h1', '', 'בוחרים 8 לוועד המנהל'), el('p', '', 'מסמנים את 8 האנשים שהכי נכון שישבו בוועד. מותר לבחור גם את עצמכם.'), el('p', 'mut', 'פתוח היום עד 11:30.'));
+  const f = el('form'), i = el('input', 'in'), b = el('button', 'btn', 'כניסה'), e = el('div', 'err'), l = el('label', '', 'מספר הטלפון שלכם');
+  i.type = 'tel'; i.id = 'ph'; i.autocomplete = 'tel'; i.placeholder = '050-0000000'; l.htmlFor = 'ph'; e.setAttribute('role', 'alert');
+  f.append(l, i, b, e); M.append(f, el('p', 'mut', 'ההצבעה אנונימית. המספר משמש רק כדי שכל אחד יצביע פעם אחת. נשמר מי הצביע, ולא נשמר במי בחר.'));
+  f.onsubmit = async ev => {
+    ev.preventDefault(); if (busy) return; busy = true; b.disabled = true; b.textContent = 'רגע...'; e.textContent = '';
+    try {
+      const r = await post({ fn: 'enter', phone: i.value }, 1);
+      if (r.err) e.textContent = r.err; else if (r.done) return finish('כבר הצבעת', 'ההצבעה מהמספר הזה כבר נקלטה.');
+      else { phone = i.value; C = r.cands.map(c => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(z => z[1]); need = r.need; sel = kept().filter(z => C.some(c => c.id === z)).slice(0, need); return list(); }
+    } catch (_) { e.textContent = NET; } finally { busy = false; b.disabled = false; b.textContent = 'כניסה'; }
+  };
+}
+function list() {
+  fill(M, el('h1', '', 'בחרו ' + need), el('p', 'mut', 'לוחצים על שם כדי לסמן. הסדר אקראי ושונה אצל כל אחד.'));
+  C.forEach(c => {
+    const d = el('div', 'c'), p = el('button', 'pick'), t = el('span'), cv = el('div', 'cv clip'), m = el('button', 'more', 'לקרוא הכול');
+    p.type = m.type = 'button'; p.setAttribute('role', 'checkbox'); const was = sel.indexOf(c.id) >= 0; if (was) d.classList.add('on'); p.setAttribute('aria-checked', String(was));
+    t.append(el('div', 'nm', c.name), el('div', 'rk', [c.rank, c.age && 'גיל ' + c.age].filter(Boolean).join(' · ')));
+    p.append(el('span', 'box', '✓'), t);
+    [['תעסוקה: ', c.job], ['צבא: ', c.army]].forEach(r => { if (r[1]) { const q = el('div'); q.append(el('b', '', r[0]), r[1]); cv.append(q); } });
+    p.onclick = () => {
+      const k = sel.indexOf(c.id);
+      if (k >= 0) sel.splice(k, 1); else if (sel.length >= need) return toast('כבר בחרת ' + need + '. כדי להחליף, בטלו מישהו קודם.'); else sel.push(c.id);
+      keep(sel); d.classList.toggle('on', k < 0); p.setAttribute('aria-checked', String(k < 0)); bar(); if (k < 0 && sel.length === need) sheet();
+    };
+    m.onclick = () => { m.textContent = cv.classList.toggle('clip') ? 'לקרוא הכול' : 'לסגור'; };
+    d.append(p, cv, m); M.append(d);
+    if (cv.scrollHeight <= cv.clientHeight + 4) { m.hidden = true; cv.style.paddingBottom = '10px'; }
+  });
+  bar(); scrollTo(0, 0);
+}
+function bar() {
+  const o = document.querySelector('.bar'); if (o) o.remove();
+  const b = el('div', 'bar'), i = el('div'), n = need - sel.length, g = el('button', 'btn', 'לאישור'), c = el('span', 'cnt', n ? 'בחרת ' + sel.length + ' מתוך ' + need : 'בחרת ' + need);
+  c.setAttribute('aria-live', 'polite'); g.disabled = n > 0; g.onclick = sheet; i.append(c, g); b.append(i); document.body.append(b);
+}
+function toast(s) { const t = el('div', 'toast', s); t.setAttribute('role', 'status'); document.querySelectorAll('.toast').forEach(z => z.remove()); document.body.append(t); setTimeout(() => t.remove(), 2600); }
+function sheet() {
+  const o = el('div', 'ov'), s = el('div', 'sh'), l = el('ol'), y = el('button', 'btn', 'מאשר/ת, לשלוח'), n = el('button', 'btn alt', 'לשנות'), e = el('div', 'err');
+  s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true'); e.setAttribute('role', 'alert');
+  sel.forEach(i => l.append(el('li', '', C.find(c => c.id === i).name)));
+  s.append(el('h2', '', 'אלה ה-' + need + ' שלך?'), l, el('p', 'mut', 'אחרי השליחה אי אפשר לשנות.'), y, n, e); o.append(s); fill(X, o); y.focus();
+  n.onclick = () => { if (!busy) fill(X); };
+  y.onclick = async () => {
+    if (busy) return; busy = true; y.disabled = n.disabled = true; y.textContent = 'שולח...'; e.textContent = '';
+    try {
+      const r = await post({ fn: 'vote', phone: phone, ids: sel }, 0);
+      if (r.ok) return finish('נקלט, תודה!', 'ההצבעה שלך נשמרה. אפשר לסגור את הדף.');
+      if (r.done) return finish('כבר הצבעת', 'ההצבעה מהמספר הזה כבר נקלטה.');
+      e.textContent = r.err;
+    } catch (_) { e.textContent = NET; } finally { busy = false; y.disabled = n.disabled = false; y.textContent = 'מאשר/ת, לשלוח'; }
+  };
+}
+function finish(h, p) { fill(X); const b = document.querySelector('.bar'); if (b) b.remove(); sel = []; phone = ''; keep(null); fill(M, el('h1', '', h), el('p', '', p)); scrollTo(0, 0); }
+async function results() {
+  fill(M, el('h1', '', 'תוצאות'), el('p', 'mut', 'טוען...'));
+  let r; try { r = await post({ fn: 'admin', key: B.admin }, 1); } catch (_) { r = { err: NET }; }
+  fill(M, el('h1', '', 'תוצאות')); if (r.err) return M.append(el('p', 'err', r.err));
+  M.append(el('p', '', 'הצביעו ' + r.voted + (B.test ? '' : ' מתוך ' + r.total)));
+  const sec = (h, a) => { if (!a || !a.length) return; const l = el('ol'); a.forEach(x => l.append(el('li', '', x))); M.append(el('h2', '', h), l); };
+  if (r.open) M.append(el('p', 'mut', 'השמות ייפתחו כשכולם יצביעו או כשההצבעה תיסגר.'));
+  else { sec('נבחרו (לפי א"ב)', r.top); if (r.tie) sec('שוויון על ' + r.tieSeats + ' מקומות. צריך הגרלה', r.tie); sec('הבאים בתור', r.next); }
+  sec('עוד לא הצביעו', r.missing);
+}
+B.admin ? results() : login();
+</script></body></html>
