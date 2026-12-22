@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0c3327">
-<title>בוחרים 8 לוועד המנהל</title><meta property="og:title" content="בוחרים 8 לוועד המנהל"><meta property="og:description" content="הצבעה אנונימית, שתי דקות. פתוח עד 11:30."><meta property="og:type" content="website">
+<title>בוחרים 8 לוועד המנהל</title><meta property="og:title" content="בוחרים 8 לוועד המנהל"><meta property="og:description" content="הצבעה אנונימית, שתי דקות. פתוח עד 12:30."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c3327'/%3E%3Ctext x='16' y='24' font-size='22' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23c3cf6d'%3E8%3C/text%3E%3C/svg%3E">
 <style>
 :root{--g:#0c3327;--l:#c3cf6d;--bg:#f4f5ec;--ink:#14221c;--mut:#5b6b62;--line:#dcdfcf;--red:#a8391f}
@@ -55,7 +55,7 @@ const kept = () => { try { return JSON.parse(sessionStorage.getItem('sel')) || [
 const NET = 'אין חיבור כרגע. נסו שוב.';
 function login() {
   fill(M); fill(X);
-  M.append(el('h1', '', 'בוחרים 8 לוועד המנהל'), el('p', '', 'מסמנים את 8 האנשים שהכי נכון שישבו בוועד. מותר לבחור גם את עצמכם.'), el('p', 'mut', 'פתוח היום עד 11:30.'));
+  M.append(el('h1', '', 'בוחרים 8 לוועד המנהל'), el('p', '', 'מסמנים את 8 האנשים שהכי נכון שישבו בוועד. מותר לבחור גם את עצמכם.'), el('p', 'mut', 'פתוח היום עד 12:30.'));
   const f = el('form'), i = el('input', 'in'), b = el('button', 'btn', 'כניסה'), e = el('div', 'err'), l = el('label', '', 'מספר הטלפון שלכם');
   i.type = 'tel'; i.id = 'ph'; i.autocomplete = 'tel'; i.placeholder = '050-0000000'; l.htmlFor = 'ph'; e.setAttribute('role', 'alert');
   f.append(l, i, b, e); M.append(f, el('p', 'mut', 'ההצבעה אנונימית. המספר משמש רק כדי שכל אחד יצביע פעם אחת. נשמר מי הצביע, ולא נשמר במי בחר.'));
@@ -117,7 +117,7 @@ async function results() {
   M.append(el('p', '', 'הצביעו ' + r.voted + (B.test ? '' : ' מתוך ' + r.total)));
   const sec = (h, a) => { if (!a || !a.length) return; const l = el('ol'); a.forEach(x => l.append(el('li', '', x))); M.append(el('h2', '', h), l); };
   if (r.open) M.append(el('p', 'mut', 'השמות ייפתחו כשכולם יצביעו או כשההצבעה תיסגר.'));
-  else { sec('נבחרו (לפי א"ב)', r.top); if (r.tie) sec('שוויון על ' + r.tieSeats + ' מקומות. צריך הגרלה', r.tie); sec('הבאים בתור', r.next); }
+  else { sec('נבחרו (לפי א"ב)', r.top); if (r.tie) sec('שוויון על ' + (r.tieSeats === 1 ? 'המקום האחרון' : r.tieSeats + ' מקומות') + '. צריך הגרלה', r.tie); sec('הבאים בתור', r.next); }
   sec('עוד לא הצביעו', r.missing);
 }
 B.admin ? results() : login();
